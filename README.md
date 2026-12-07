@@ -7,6 +7,7 @@ Reusable workflows for software development, distributed as [Agent Skills](https
 | Skill | Purpose |
 | --- | --- |
 | [software-developer](skills/software-developer/SKILL.md) | Implement, fix, refactor and validate software changes using the repository's conventions. |
+| [ci-pipeline](skills/ci-pipeline/SKILL.md) | Measure CI latency, redesign routing and artifact reuse, and verify hosted results. |
 | [draft-pr](skills/draft-pr/SKILL.md) | Prepare and open a GitHub draft PR from a verified committed diff, using a bundled or custom template. |
 | [build-feature](skills/build-feature/SKILL.md) | Guide a substantial feature from discovery and explicit approvals through implementation, review and delivery. Includes planning document tools and review helpers. |
 | [security-audit](skills/security-audit/SKILL.md) | Cloudflare's unchanged security workflow, with a local language-aware entrypoint, MIT license and attribution. |
@@ -52,8 +53,8 @@ npx skills add Westerbay/agent-skills --list
 # Choose skills and agents interactively
 npx skills add Westerbay/agent-skills
 
-# Install all seven skills globally for Codex
-npx skills add Westerbay/agent-skills --skill software-developer build-feature draft-pr security-audit code-quality-review solid-architecture-review web-review --agent codex --global
+# Install all eight skills globally for Codex
+npx skills add Westerbay/agent-skills --skill software-developer build-feature ci-pipeline draft-pr security-audit code-quality-review solid-architecture-review web-review --agent codex --global
 
 # Install one skill for the current project
 npx skills add Westerbay/agent-skills --skill software-developer --agent codex
@@ -154,6 +155,7 @@ node --test skills/security-audit/*.test.cjs
 node --test skills/build-feature/modules/prd/tests/*.test.mjs
 python -m unittest discover -s skills/build-feature/modules/review/tests -p "test_*.py"
 python -m unittest discover -s skills/draft-pr/tests -p "test_*.py"
+python -m unittest discover -s skills/ci-pipeline/tests
 ```
 
 The validation workflow runs these checks on pushes and pull requests. Each new skill belongs in `skills/<name>/`, with a `SKILL.md` containing `name` and `description` in YAML front matter. Bundle its required references, scripts and assets and use relative paths.
