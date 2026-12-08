@@ -1,0 +1,4 @@
+interface:
+  display_name: "CI/CD Pipeline Review"
+  short_description: "Measure, redesign and verify CI/CD pipelines"
+  default_prompt: "Use $ci-pipeline to audit this repository and prioritize changes using real CI timings."
