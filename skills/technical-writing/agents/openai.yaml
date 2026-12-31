@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Writing"
+  short_description: "Write, review and maintain technical documentation"
+  default_prompt: "Use $technical-writing to update the docs for this diff and verify the steps a new contributor would follow."

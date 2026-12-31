@@ -84,6 +84,10 @@ data protection, or quality expectations. Follow the host agent's instruction hi
 - When using the portable pack, its PRD, review, reuse-scouting, testing, UI, and
   architecture guidance is bundled. Other skills may supplement it when available and
   relevant; do not assume they are installed or install them automatically.
+- Use `technical-writing` when available to draft, review or maintain technical
+  documents and instructions. For an implementation change, update documentation
+  whose facts or steps changed, including applicable agent instructions. Keep
+  review-only requests read-only and preserve the artifact's language.
 - If no relevant skill is available, follow these instructions and repository conventions
   directly. Do not claim to have applied an unavailable skill.
 - Keep detailed development workflow, architecture heuristics, framework preferences,

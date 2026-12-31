@@ -10,6 +10,7 @@ Reusable workflows for software development, distributed as [Agent Skills](https
 | [ci-pipeline](skills/ci-pipeline/SKILL.md) | Measure CI latency, redesign routing and artifact reuse, and verify hosted results. |
 | [draft-pr](skills/draft-pr/SKILL.md) | Prepare and open a GitHub draft PR from a verified committed diff, using a bundled or custom template. |
 | [build-feature](skills/build-feature/SKILL.md) | Guide a substantial feature from discovery and explicit approvals through implementation, review and delivery. Includes planning document tools and review helpers. |
+| [technical-writing](skills/technical-writing/SKILL.md) | Write, review and maintain guides, procedures, API references and contributor instructions from verified behavior. |
 | [security-audit](skills/security-audit/SKILL.md) | Cloudflare's unchanged security workflow, with a local language-aware entrypoint, MIT license and attribution. |
 | [code-quality-review](skills/code-quality-review/SKILL.md) | Review and refactor naming, conditionals, cohesion, complexity and behavior-focused tests. |
 | [solid-architecture-review](skills/solid-architecture-review/SKILL.md) | Review and refactor SOLID boundaries, dependency direction, extensibility and file organization. |
@@ -57,8 +58,8 @@ npx skills add Westerbay/agent-skills --list
 # Choose skills and agents interactively
 npx skills add Westerbay/agent-skills
 
-# Install all eight skills globally for Codex
-npx skills add Westerbay/agent-skills --skill software-developer build-feature ci-pipeline draft-pr security-audit code-quality-review solid-architecture-review web-review --agent codex --global
+# Install all nine skills globally for Codex
+npx skills add Westerbay/agent-skills --skill software-developer build-feature ci-pipeline draft-pr technical-writing security-audit code-quality-review solid-architecture-review web-review --agent codex --global
 
 # Install one skill for the current project
 npx skills add Westerbay/agent-skills --skill software-developer --agent codex
@@ -95,6 +96,20 @@ commits, branch names and Conventional PR titles remain in English. Explicit lan
 requirements for a particular repository artifact or product UI remain applicable.
 The document renderer supports English and French UI labels; other-language prose uses
 an explicitly disclosed English UI fallback.
+
+## Technical writing
+
+Use `$technical-writing` to draft a guide, review an existing procedure without
+edits, or update affected docs for a diff. The skill works with local files and
+supplied evidence. No publishing service is required.
+
+```text
+Use $technical-writing to check the setup guide against the CLI and report gaps.
+Use $technical-writing to update the README and contributor instructions for this diff.
+```
+
+Try the [maintenance exercise](tests/behavior/writing/README.md) to check a
+first-time contributor's path through a changed command and missing input.
 
 ## Standalone review skills
 

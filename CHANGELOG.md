@@ -4,6 +4,9 @@
 
 - Add the portable CI/CD pipeline workflow and a read-only latency calculator for GitHub run metadata.
 
+- Add `technical-writing` for evidence-based drafting, read-only review and
+  maintenance of documentation, with a contributor onboarding exercise.
+
 - Use the user's conversation language for skill output, generated plans, PRDs, reviews,
   PR descriptions and delegated reports. Preserve English Git names and exact technical
   identifiers; select matching French/English document locales. Keep the Cloudflare
