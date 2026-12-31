@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `observability` for repository audits and monitoring plans, with a
+  reservation exercise and an offline calculator for SLO burn rates.
+
 - Add the portable CI/CD workflow and offline latency calculator. Detect missing
   workflows against expected revisions and compare matching before/after samples.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Observability"
+  short_description: "Find monitoring gaps and plan actionable alerts from code"
+  default_prompt: "Use $observability to trace this repository’s critical journeys, identify blind spots and propose a prioritized monitoring plan."
