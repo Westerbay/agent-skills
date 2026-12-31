@@ -15,6 +15,8 @@
 - Allow one explicitly authorized review continuation after the two autonomous rounds,
   preserving history. Keep title/language edits separate from behavioral contracts in
   new execution records; legacy records retain their existing fingerprint policy.
+- Organize backend operations by domain and frontend behavior by feature during
+  implementation. Align specialist reviews and add API and React behavior exercises.
 - Shorten the development entrypoint, scale investigation to risk and make stylistic
   preferences contextual. Permit targeted visual regressions and assess the 80/15/5
   preference by evidence rather than alerting on every numerical deviation.

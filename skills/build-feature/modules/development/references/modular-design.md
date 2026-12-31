@@ -14,6 +14,33 @@ Preserve public APIs, import paths, wire formats, and persisted contracts unless
 change is authorized. Perform in-scope internal refactors directly; seek a scope
 decision before a material architecture expansion or unrequested contract migration.
 
+## Backend operations by domain
+
+For a backend with business rules and external dependencies, default to Clean
+Architecture within each domain. Start from the requested action and follow it
+through the existing modules. For example, cancelling an order might involve these
+responsibilities under `orders/`.
+
+| Owner | Cancellation example |
+| --- | --- |
+| Presentation | The controller validates the request, passes the authenticated actor and order ID to the use case and maps the outcome to the public HTTP contract. |
+| Application | The `CancelOrder` use case coordinates access checks, loading, the domain decision and an atomic update through an application-owned port. |
+| Domain | The order enforces the cancellation policy and returns a typed reason such as `AlreadyShipped`. Keep HTTP, ORM and provider types out of the rule. |
+| Infrastructure | The persistence adapter implements the port, scopes access to the actor, maps stored records and checks the version on write. |
+| Composition | Startup code supplies the adapter to the use case and the use case to the handler. |
+
+Give each coherent operation one use case. A function with explicit dependencies
+can express it. Let the caller define the operations it needs from a port. Keep
+SQL, SDK calls and provider error translation inside adapters. Distinguish an
+expected refusal from a concurrent update or an unavailable database. Map each
+outcome at the delivery boundary, preserving useful diagnostic causes internally.
+
+Exercise the use case with an in-memory implementation when useful. Verify that
+a shipped order stays unchanged. Check the real adapter separately for a stale
+write and exercise the public error response. For a simple read, returning a
+projection directly from the query can suffice. Skip unused entities, generic
+CRUD repositories and empty layers.
+
 ## Apply SOLID to real responsibilities
 
 - **SRP — one coherent reason for change.** Keep rules that evolve together with their

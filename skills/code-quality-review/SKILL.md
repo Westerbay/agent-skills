@@ -72,6 +72,12 @@ Do not flag familiar short idioms merely for being compact. Do not invent generi
 abstractions to avoid a few local lines. Prefer an existing domain name or owner over a
 new `utils`, `helpers`, or global constants collection.
 
+Trace a changed decision even when it has only one caller. A controller deciding
+order eligibility or a table view coordinating retries can hide a rule that needs
+its own tests. Name the rule, the failure it can cause and its smallest useful
+owner. After an extraction, check for residual copies, unused exports and obsolete
+instructions that would send a maintainer back to the old path.
+
 ## Refactor and verify when authorized
 
 For each substantive change, identify the behavior to preserve and the narrowest useful

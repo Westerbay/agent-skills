@@ -21,6 +21,16 @@ for one actual requirement. Name a concrete consumer change to demonstrate that 
 
 ## Review state and effects separately from markup
 
+Trace one user action through the feature even if the view has a single caller.
+Can the view render loading, failure and retry from props without initiating
+requests or deciding business eligibility? Check the owner of data access, cache
+updates, stateful coordination and pure calculations. Account for framework loaders
+and server components when identifying where the presentation boundary begins.
+
+For React, check the default of one component per `.tsx` file against local
+conventions. Show the concrete ownership or testing problem before recommending
+a split. A simple presentational control needs no container or dedicated hook.
+
 Trace who owns state, who may change it, and which inputs establish its identity.
 Preserve controlled versus uncontrolled contracts, defaults, callback timing, and
 loading/error behavior. Shared logic must not accidentally create shared mutable state.

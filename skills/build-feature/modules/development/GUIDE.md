@@ -59,14 +59,20 @@ Prefer a root-cause fix; reproduce a bug when practical and identify any tempora
 Preserve public APIs, persisted contracts and unrelated behavior unless their change was
 requested. Avoid unrelated cleanup, whole-file formatting and speculative frameworks.
 
-Use these references only when relevant:
+Choose the owner of each decision before writing the handler or view. Default to
+backend modules by business domain and frontend modules by feature. Keep business
+rules independent of transport, persistence and rendering even with a single caller.
+Fit these responsibilities into the existing architecture. A small change can stay
+local without a new layer, directory or project-wide migration.
+
+Read the relevant guidance before implementing the affected behavior.
 
 | Change | Guidance |
 | --- | --- |
 | Non-trivial logic, types, shared rules or refactoring | [Maintainability](references/maintainability.md) |
-| New responsibilities, variants or module dependencies | [Modular design and SOLID](references/modular-design.md) |
+| Backend use cases, new responsibilities, variants or dependencies | [Modular design and SOLID](references/modular-design.md) |
 | Web UI, forms, state, accessibility, localization or route delivery | [Frontend](references/frontend.md) |
-| React/TypeScript query wrappers, tables or pagination | [React/TypeScript](references/react-typescript.md) |
+| React/TypeScript features, views, hooks and data access | [React/TypeScript](references/react-typescript.md) |
 | Persistence, transactions, migrations, providers or background effects | [Data and integrations](references/data-and-integrations.md) |
 | Behavioral tests, material UI/UX work or architecture choices | Relevant section of [specialist workflows](references/standalone-workflows.md) |
 
@@ -85,8 +91,9 @@ Keep these invariants throughout implementation:
   Do not replace validation or a broken contract with unsafe assertions, `any`, arbitrary
   generic promises or error suppression. Keep useful error causes and statuses visible;
   logs must exclude secrets and sensitive data.
-- Remove dead exports, obsolete props, disconnected implementations and scaffolding added
-  by the change. Update docs whose facts or procedures changed.
+- Remove obsolete callers, exports, props and scaffolding made redundant by the change.
+  Update affected documentation and repository instructions when their paths, commands
+  or conventions become inaccurate. Preserve unrelated work and public contracts.
 
 Tests earn their maintenance cost by protecting a plausible defect in caller-visible
 behavior, a rule, a regression or an integration contract. Reuse sufficient existing
@@ -120,8 +127,10 @@ where affected. If missing local data blocks verification, use
 [non-production test data](references/dev-test-data.md); its target and side-effect guards
 apply before writes. State exactly what could not be exercised.
 
-Inspect the final diff after fixes and generated-file updates. Correct concrete problems
-introduced by the change; report unrelated debt separately. Stop once the requested
+Inspect the final diff after fixes and generated-file updates. For moved responsibilities,
+trace imports and runtime wiring from the real entry point. Run existing boundary checks
+where available and verify the old path can no longer bypass the rule. Fix problems
+introduced by the change and report unrelated debt separately. Stop once the requested
 behavior is maintainable and proportionally validated, or report the exact blocker.
 
 The bundled guidance works without other skills. Available `code-quality-review`,
