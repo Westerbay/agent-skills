@@ -50,6 +50,61 @@ matches the reviewed snapshot. Never publish the cumulative feature diff once pe
 If splitting reveals a contract problem, fix and validate it before claiming delivery;
 record any resulting review invalidation.
 
+## Verify committed task branches
+
+Before `ready-to-deliver`, use the final cumulative branch review from
+[review preparation](../modules/review/GUIDE.md). Keep its original `manifest.json`
+and `diff.patch` together. Use a named target branch as `--base`, an integrated
+commit or stable branch as `--branch`, and the approved PRD checked against the
+current run by `prd.mjs next`. Pause writers. Keep these inputs private.
+
+Record the intended PR bases and heads in a local `branches.json` at review time.
+Use `git rev-parse --verify '<task-branch>^{commit}'` to fill each placeholder with
+the full commit ID. Include one entry per CODE task. In this example CODE-002
+depends on CODE-001 and CODE-003 can merge independently.
+
+```json
+{
+  "CODE-001": {"base":"main", "head":"feat/report", "headSha":"<report-commit>"},
+  "CODE-002": {"base":"feat/report", "head":"feat/report-csv", "headSha":"<csv-commit>"},
+  "CODE-003": {"base":"main", "head":"feat/settings", "headSha":"<settings-commit>"}
+}
+```
+
+The verifier needs a complete local object database and a Git version supporting
+[`merge-tree --write-tree --merge-base`](https://git-scm.com/docs/git-merge-tree).
+
+```sh
+python3 -B <skill-dir>/modules/review/scripts/argus_tools.py verify-delivery \
+  --repo <repo> --manifest <run-dir>/manifest.json \
+  --prd <feature>.prd.json --branches <branches.json>
+```
+
+The check re-creates the review patch, checks pinned refs and validates both sides
+of renames against literal task paths. A task's `forbiddenScope` overrides `scope`.
+Each branch must descend from its declared base. A child targets
+a direct prerequisite whose stack contains all other prerequisites. Use identical
+ref spellings throughout. The helper replays each task as a squash relative to that
+base in a temporary bare repository, leaving the source index, objects and refs alone.
+
+Success prints JSON with the verified tree, commit IDs, patch digest, review
+exclusions and number of dependency-compatible orders. Equivalent intermediate
+trees with the same completed tasks share the remaining simulation. Each step
+must preserve its per-path insertion/deletion counts. This conservative check
+catches duplicate contributions and can reject overlapping edits. The final tree
+must match exactly, including binary contents, file modes, deletions and files
+excluded from the review patch. Inspect exclusions and intermediate behavior
+separately. Tree equality alone cannot establish reviewer coverage or correctness.
+
+A conflict, drift, unsupported scope or exhausted budget returns nonzero. The
+default limit is 512 merge operations. Use `--max-merges` from 1 to 4096 for up
+to 128 tasks. Keep failures visible and resolve any mismatch before publishing.
+For unsupported inputs such as glob scopes, sibling joins or uncommitted reviews,
+verify the task checkpoints separately and disclose exactly what remains unverified.
+Do not create commits just to run this command. Local simulation uses built-in Git
+behavior. Confirm actual remote bases, heads and provider rules separately. Recheck
+if refs change. This command grants no authority and records no approvals.
+
 ## Local delivery
 
 After feature `ready-to-deliver`, each task advances `ready-to-open -> delivered-local`.

@@ -125,7 +125,10 @@ Once the integrated result is ready, follow [delivery](references/delivery.md): 
 checkpoint or one authorized draft PR/MR per CODE task. Keep each actual base/head diff
 small and coherent. Use independent branches for independent slices and explicit stacked
 bases for real dependencies; a task PR must not contain the cumulative feature diff.
-Verify every delivery matches the reviewed result. Publication requires recorded authority.
+Verify every delivery matches the reviewed result. Before marking a committed split
+ready, run [`verify-delivery`](references/delivery.md#verify-committed-task-branches)
+against the cumulative review and approved task graph. For uncommitted work, compare
+the saved task checkpoints directly. Publication requires recorded authority.
 Every delivery-stage check must pass or have a specific human-accepted waiver; missing,
 failed or blocked checks otherwise prevent delivery. Post-delivery acceptance is separate.
 
