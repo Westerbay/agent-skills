@@ -22,6 +22,8 @@
   distinguish deleted planning files from published documents. Add exact-file publication
   exceptions, draft-PR tests in CI and automated parity checks for development mirrors.
 
+- Apply seven UX principles during planning, development and web review. Include
+  design checks, mobile touch targets, a review exercise and guidance parity checks.
 - Preserve approved feature framing in CODE task excerpts and carry linked UML, schemas
   and UX/UI decisions into worker assignments. Verify context access before coding and
   conformance during task validation and the existing integrated review.

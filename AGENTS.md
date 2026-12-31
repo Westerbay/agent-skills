@@ -56,6 +56,9 @@ data protection, or quality expectations. Follow the host agent's instruction hi
 ## Planning and persistence
 
 - Proceed directly for simple, obvious, low-risk work after inspection.
+- For interface work, check the most frequent action and how users recover from
+  failure. Apply the relevant UX guidance during design, implementation and review.
+  Preserve approved designs and distinguish observed behavior from assumptions.
 - For non-trivial, risky, or ambiguous work, give a short plan covering intended change,
   validation, and material risks or assumptions.
 - Re-plan when new evidence invalidates the approach.
