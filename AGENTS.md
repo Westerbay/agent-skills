@@ -88,6 +88,10 @@ data protection, or quality expectations. Follow the host agent's instruction hi
   documents and instructions. For an implementation change, update documentation
   whose facts or steps changed, including applicable agent instructions. Keep
   review-only requests read-only and preserve the artifact's language.
+- Use `observability` when available for monitoring audits, instrumentation,
+  service objectives and alert design. Trace a user outcome through the system.
+  Distinguish repository evidence from verified runtime coverage. Keep setup
+  recommendations read-only unless implementation is requested.
 - If no relevant skill is available, follow these instructions and repository conventions
   directly. Do not claim to have applied an unavailable skill.
 - Keep detailed development workflow, architecture heuristics, framework preferences,

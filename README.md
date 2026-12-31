@@ -8,6 +8,7 @@ Reusable workflows for software development, distributed as [Agent Skills](https
 | --- | --- |
 | [software-developer](skills/software-developer/SKILL.md) | Implement, fix, refactor and validate software changes using the repository's conventions. |
 | [ci-pipeline](skills/ci-pipeline/SKILL.md) | Compare CI latency, identify missing workflows and verify changes to routing and artifact reuse. |
+| [observability](skills/observability/SKILL.md) | Trace critical journeys through a repository and design instrumentation, service objectives, dashboards and actionable alerts. |
 | [draft-pr](skills/draft-pr/SKILL.md) | Prepare and open a GitHub draft PR from a verified committed diff, using a bundled or custom template. |
 | [build-feature](skills/build-feature/SKILL.md) | Guide a substantial feature from discovery and explicit approvals through implementation, review and delivery. Includes planning document tools and review helpers. |
 | [technical-writing](skills/technical-writing/SKILL.md) | Write, review and maintain guides, procedures, API references and contributor instructions from verified behavior. |
@@ -62,8 +63,8 @@ npx skills add Westerbay/agent-skills --list
 # Choose skills and agents interactively
 npx skills add Westerbay/agent-skills
 
-# Install all nine skills globally for Codex
-npx skills add Westerbay/agent-skills --skill software-developer build-feature ci-pipeline draft-pr technical-writing security-audit code-quality-review solid-architecture-review web-review --agent codex --global
+# Install all ten skills globally for Codex
+npx skills add Westerbay/agent-skills --skill software-developer build-feature ci-pipeline observability draft-pr technical-writing security-audit code-quality-review solid-architecture-review web-review --agent codex --global
 
 # Install one skill for the current project
 npx skills add Westerbay/agent-skills --skill software-developer --agent codex
@@ -109,6 +110,26 @@ commits, branch names and Conventional PR titles remain in English. Explicit lan
 requirements for a particular repository artifact or product UI remain applicable.
 The document renderer supports English and French UI labels; other-language prose uses
 an explicitly disclosed English UI fallback.
+
+## Observability
+
+Ask `$observability` what can fail silently in a repository. The skill follows
+the operation from the caller to the result, checks existing coverage and ranks
+gaps by impact. For instance, a job can finish with a successful status while
+delivering stale data. A useful plan explains how to detect that failure, where
+to measure it and who can act.
+
+```text
+Use $observability to audit this repository without edits. What should we monitor first?
+Use $observability to design a dashboard and alert policy for late deliveries.
+```
+
+An audit works offline. The [measurement guide](skills/observability/references/measurement.md)
+and [alerting example](skills/observability/references/operations.md) cover Google's
+four golden signals, dashboard design and service level objectives. An optional
+Python 3.10+ calculator evaluates a pair of burn rate windows from event counts.
+Try the [reservation exercise](tests/behavior/observability/README.md) to evaluate
+a monitoring plan without a live service.
 
 ## Technical writing
 
@@ -194,6 +215,7 @@ node --test skills/build-feature/modules/prd/tests/*.test.mjs
 python -m unittest discover -s skills/build-feature/modules/review/tests -p "test_*.py"
 python -m unittest discover -s skills/draft-pr/tests -p "test_*.py"
 python -m unittest discover -s skills/ci-pipeline/tests
+python -m unittest discover -s skills/observability/tests
 ```
 
 The validation workflow runs these checks on pushes and pull requests. Each new skill belongs in `skills/<name>/`, with a `SKILL.md` containing `name` and `description` in YAML front matter. Bundle its required references, scripts and assets and use relative paths.
