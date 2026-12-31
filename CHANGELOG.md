@@ -23,6 +23,8 @@
 - Shorten the development entrypoint, scale investigation to risk and make stylistic
   preferences contextual. Permit targeted visual regressions and assess the 80/15/5
   preference by evidence rather than alerting on every numerical deviation.
+- Find related GitHub issues in the target repository, check authored and
+  structured drafts for closing references and verify published draft metadata.
 - Preserve custom PR templates through direct authored bodies, use explicit UTF-8 and
   distinguish deleted planning files from published documents. Add exact-file publication
   exceptions, draft-PR tests in CI and automated parity checks for development mirrors.

@@ -14,7 +14,8 @@ Preserve any required custom-template headings, static instructions and checklis
 
 Required `title` (one line) and `description` (concrete resulting behavior). Optional:
 - `changes`: Added/Changed/Removed/Fixed string arrays.
-- `related`: informational Markdown links or `Related to #123`; no auto-closing keywords.
+- `related`: verified informational links or `Related to #123`. Follow the
+  [closing safeguards](../SKILL.md#3-write-from-the-diff-and-actual-evidence) for authorized closures.
 - `testing`: `{text,status,evidence}` array; status passed/failed/not-run. Actual runs need
   evidence. Never present planned checks as successful.
 - `checklist`: `{text,checked}` array, checked only when honestly verified.
@@ -29,8 +30,8 @@ Required `title` (one line) and `description` (concrete resulting behavior). Opt
 Template resolution: explicit `--template`, otherwise bundled `assets/PR.md`.
 Use `--template` only for a supported heading-only template with the structured route.
 No personal home-directory template or connected tracker is required.
-Use `related` only for GitHub issues explicitly supplied by the user or referenced in the diff;
-do not search external trackers or add unrelated tickets.
+Include only audience-safe matches confirmed through
+[issue discovery](../SKILL.md#2-find-related-issues-and-propose-metadata).
 Section order follows the template; empty sections/categories disappear. Unsupported
 headings or static content produce an error directing you to the authored-body route;
 the renderer never silently removes repository instructions or checklist text. It

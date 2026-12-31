@@ -85,8 +85,12 @@ review when independent agents are unavailable, disclosing that limit. Cloudflar
 its review helpers. Optional diagram compilation requires additional dependencies and
 Chrome/Chromium; see the [document guide](skills/build-feature/modules/prd/GUIDE.md).
 
-`draft-pr` prepares context and PR bodies locally with Python 3.10+ and Git, without third-party Python packages or connected trackers. It includes a default `PR.md` template and guidance to attach relevant technical diagrams
-and proactively capture changed visuals when straightforward; pass `--template` to use your own. Publishing requires an authenticated GitHub CLI (`gh`) or an available GitHub tool, plus user authorization.
+`draft-pr` prepares context and PR bodies locally with Python 3.10+ and Git.
+It includes a default PR template, preserves custom templates and checks for
+unintended issue closures. When available, search the target GitHub repository
+for related issues. No external tracker is required. Publication needs an
+authenticated GitHub tool and user authorization. [Verify the published draft](skills/draft-pr/references/verification.md)
+against the reviewed commits and explicitly requested metadata.
 
 Instructions, metadata and shipped examples are maintained in English. Skill output
 follows the user's conversation language unless they explicitly request another one:

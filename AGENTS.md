@@ -100,6 +100,11 @@ data protection, or quality expectations. Follow the host agent's instruction hi
 
 - Use the repository's existing hosting provider, issue tracker, and communication tools
   only when the task requires them and the action is authorized. No provider is mandatory.
+- For draft PRs, use `draft-pr` when available. Scope automatic issue discovery to
+  the target GitHub repository. Consult other sources only when explicitly designated.
+  Keep private context out of public drafts. Verify requested metadata after an
+  authorized write. A draft request alone grants no permission to notify reviewers,
+  assign people, create labels or close issues.
 - Keep local work usable without a remote hosting account, tracker, or messaging service.
   If an external action cannot be completed, prepare a concrete local handoff and report
   what remains undone.
