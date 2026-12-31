@@ -105,6 +105,12 @@ local refactoring. A review-only request remains read-only; an authorized review
 request carries concrete findings through scoped refactoring and meaningful validation.
 They do not commit or publish changes automatically.
 
+For interface changes, `build-feature`, `software-developer` and `web-review` share
+[seven UX principles](skills/web-review/references/ux-principles.md). Apply the
+relevant principles when planning the task, implementing it and comparing the
+rendered result with the approved design. Use the [mobile review exercise](tests/behavior/ux/README.md)
+to check how an agent handles ambiguous evidence and destructive actions.
+
 Examples:
 
 ```text

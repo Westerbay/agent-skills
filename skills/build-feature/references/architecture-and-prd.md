@@ -41,7 +41,10 @@ material cost. Include one alternative only if it could realistically change the
 No mandatory pattern catalog, ADR field table or speculative framework. Add migration,
 auth, rollout, observability or deployment details only when affected.
 
-For UI work, capture the agreed journey, screen/component hierarchy, interactions and
+For UI work, apply the [UX principles](../modules/development/references/ux-principles.md)
+to the main decision and recovery path. Identify the last interaction, the next
+likely action and how to verify it on relevant devices. Capture only decisions
+that affect implementation. Include the agreed journey, hierarchy, interactions and
 relevant states, responsive behavior and design-system choices in concise plan entries.
 Reference existing mockups or designs by exact file/frame/section and revision or local
 snapshot; distinguish approved requirements from illustrative examples and open choices.

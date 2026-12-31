@@ -56,6 +56,11 @@ for (const name of originalFiles.filter(name => bundledFiles.includes(name))) {
   if (normalize(original) !== normalize(mirror)) errors.push(`build-feature: development reference differs: ${name}`);
 }
 
+const uxGuide = directory => readFile(path.join(directory, 'references/ux-principles.md'), 'utf8');
+if (normalize(await uxGuide(development)) !== normalize(await uxGuide(path.join(root, 'skills/web-review')))) {
+  errors.push('web-review: UX guidance differs from software-developer');
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;

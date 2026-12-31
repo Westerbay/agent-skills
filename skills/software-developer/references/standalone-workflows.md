@@ -66,7 +66,9 @@ workflow's preference, not a universal result established by that source.
 
 ## UI and interaction
 
-Use for material UI or UX changes; follow frontend.md for framework-specific guidance.
+For material UI or UX changes, apply [UX principles](ux-principles.md) while
+designing the flow and verifying the rendered result. Follow frontend.md for
+framework-specific guidance.
 
 - Inspect existing screens, tokens, shared components, and interaction conventions.
   Identify the main user action and the states needed to complete it.

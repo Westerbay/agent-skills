@@ -1,6 +1,6 @@
 ---
 name: web-review
-description: Review web changes in a Git diff for SEO, semantic HTML, accessibility, and reusable components and behavior. Use for a focused web review or to review and refactor an implemented web change; skip unrelated backend-only changes.
+description: Review web changes in a Git diff for UX, design conformance, SEO, semantic HTML, accessibility, and reusable components and behavior. Use for a focused web review or to review and refactor an implemented web change; skip unrelated backend-only changes.
 ---
 
 # Web Review
@@ -61,6 +61,8 @@ existing contract; it does not introduce another design phase or approval gate.
 
 Read only the references relevant to the change:
 
+- [UX and design conformance](references/ux-principles.md) for user journeys, visual
+  hierarchy, control grouping, touch targets, responsive states and recovery.
 - [SEO and delivery](references/seo-and-delivery.md): public routes, metadata, content
   discovery, rendering, canonical URLs, robots rules, redirects, and structured data.
   Private applications still need correct exclusion and delivery behavior.
