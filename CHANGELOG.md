@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Add the portable CI/CD pipeline workflow and a read-only latency calculator for GitHub run metadata.
+- Add the portable CI/CD workflow and offline latency calculator. Detect missing
+  workflows against expected revisions and compare matching before/after samples.
 
 - Use the user's conversation language for skill output, generated plans, PRDs, reviews,
   PR descriptions and delegated reports. Preserve English Git names and exact technical

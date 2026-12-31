@@ -118,6 +118,8 @@ data protection, or quality expectations. Follow the host agent's instruction hi
 
 ## Completion and handoff
 
+- For CI investigations, use `ci-pipeline` when available. Check which workflows
+  were expected before comparing timings and disclose missing runs.
 - Attempt the narrowest meaningful validation, scaling breadth with risk.
 - For security, auth, permissions, payments, data, and migrations, run broader relevant
   checks and report residual risk explicitly.

@@ -7,7 +7,7 @@ Reusable workflows for software development, distributed as [Agent Skills](https
 | Skill | Purpose |
 | --- | --- |
 | [software-developer](skills/software-developer/SKILL.md) | Implement, fix, refactor and validate software changes using the repository's conventions. |
-| [ci-pipeline](skills/ci-pipeline/SKILL.md) | Measure CI latency, redesign routing and artifact reuse, and verify hosted results. |
+| [ci-pipeline](skills/ci-pipeline/SKILL.md) | Compare CI latency, identify missing workflows and verify changes to routing and artifact reuse. |
 | [draft-pr](skills/draft-pr/SKILL.md) | Prepare and open a GitHub draft PR from a verified committed diff, using a bundled or custom template. |
 | [build-feature](skills/build-feature/SKILL.md) | Guide a substantial feature from discovery and explicit approvals through implementation, review and delivery. Includes planning document tools and review helpers. |
 | [security-audit](skills/security-audit/SKILL.md) | Cloudflare's unchanged security workflow, with a local language-aware entrypoint, MIT license and attribution. |
@@ -64,6 +64,11 @@ npx skills update --global
 ```
 
 Updates are explicit: a GitHub push does not automatically update installed copies.
+
+The `ci-pipeline` helper works offline with Python 3.10+ and exported run data.
+Use `--before` to compare matching workflow samples and `--expected` to include
+revisions that produced no runs. See the [CI measurement guide](skills/ci-pipeline/SKILL.md)
+for input formats, exclusions and comparison limits.
 
 Installing the skill copies its files; it does not install the optional diagram runtime.
 For automatic SVG diagrams, run `npm ci --ignore-scripts` once in the installed
