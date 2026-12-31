@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Add the portable CI/CD pipeline workflow and a read-only latency calculator for GitHub run metadata.
+- Add the portable CI/CD workflow and offline latency calculator. Detect missing
+  workflows against expected revisions and compare matching before/after samples.
 
 - Add `technical-writing` for evidence-based drafting, read-only review and
   maintenance of documentation, with a contributor onboarding exercise.

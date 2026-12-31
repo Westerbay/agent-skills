@@ -40,14 +40,56 @@ python3 "$SKILL_DIR/scripts/latency.py" runs.json --event pull_request --workflo
 gh run view RUN_ID -R OWNER/REPO --json jobs,createdAt,updatedAt,attempt
 ```
 
-Set SKILL_DIR to this skill's directory. Repeat --workflow to combine relevant
-workflows. Use one target repository per input. The helper excludes repeated
-workflow IDs and ambiguous PR groups. When GitHub omits PR numbers, groups
-fall back to source repository, branch and SHA with a one-minute trigger
-window. Check excluded rows and any missing workflows independently. A list of observed executions
-cannot prove that every expected workflow started. For another provider, map
-equivalent metadata or calculate the same values directly. If access is limited,
-report the static findings and the specific missing evidence.
+Set `SKILL_DIR` to this skill's directory. Repeat `--workflow` for names **required
+together** on every sampled revision. Split different routing rules into separate
+samples. Use unique workflow names and positive numeric workflow and run IDs.
+For another provider, map equivalent metadata or calculate the values directly.
+
+### Check coverage and compare samples
+
+By default, the sample covers revisions with at least one selected run. To find
+revisions with **no** selected run, supply `--expected` from independent trigger
+records or the reviewed changes that should have run. Use a JSON array like this
+with actual values from the same event and window.
+
+```json
+[{"source":"OWNER/REPO","headBranch":"feature","headSha":"abc123","prs":[7]}]
+```
+
+Match the source repository (including forks), branch, full SHA and PR numbers
+exactly. Use `prs: []` when absent. PRs without numbers need a known source and
+branch, with at most one minute between triggers in the group. `outside_cohort` counts other observed groups.
+For each expected revision, `missing` lists names absent from the sample.
+Verify pagination, event filters, omitted PR numbers and routing before
+concluding a trigger failed. A truncated API page can also produce a gap.
+
+```sh
+python3 "$SKILL_DIR/scripts/latency.py" after.json --event pull_request \
+  --workflow CI --workflow Build --before before.json \
+  --expected after-revisions.json --before-expected before-revisions.json
+```
+
+Use the same target repository and equivalent workloads in both windows.
+Supply both revision lists or omit both. Each sample reports nearest-rank p50
+and p90 elapsed seconds from earliest creation through latest update. Failures
+and retries count. Check their rates, sample sizes, cache conditions and runner
+classes before attributing a change to the pipeline. Negative deltas mean faster
+completion. A zero baseline yields a null percentage.
+
+Missing workflows, repeated workflow IDs within a revision, ambiguous PRs,
+ongoing runs and cancellations exclude the revision. A single sample still reports
+the usable subset. A comparison with any exclusions, empty samples, overlapping
+run IDs or inconsistent workflow IDs returns both reports with `delta: null`,
+`blockers` and exit code 1. A single empty sample also exits 1.
+
+### Investigate the critical path
+
+Use [job timestamps](https://docs.github.com/en/rest/actions/workflow-jobs)
+from one attempt. Reconstruct the actual dependency graph including matrix
+jobs. From the last required result, trace the latest finishing prerequisite
+at each step. Separate runtime from gaps between readiness and start. Count a
+gap as runner queue time only when scheduling evidence rules out approvals,
+concurrency limits and other waits. Report unavailable evidence explicitly.
 
 ## Design around the observed constraints
 
