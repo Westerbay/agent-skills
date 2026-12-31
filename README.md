@@ -42,6 +42,10 @@ Skills remain independent and optional; missing companions use disclosed bundled
 Delivery then produces one small local checkpoint or authorized draft PR/MR per CODE task,
 with independent or explicit stacked bases. Each request contains its task's change, not
 the cumulative feature diff. See [small task deliveries](skills/build-feature/references/delivery.md).
+For committed task branches, the review helper's `verify-delivery` command
+checks branch pins and replays allowed squash orders against the reviewed Git
+tree in an isolated object store. It reports conflicts, missing changes and
+incomplete simulations without updating any branch.
 Execution records use version 2. New records distinguish display titles/language from
 approved behavior; legacy records retain their original fingerprint rules. Delivery
 requires passed checks or explicit, check-specific accepted limitations; human acceptance

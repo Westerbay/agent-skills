@@ -12,6 +12,8 @@
   identifiers; select matching French/English document locales. Keep the Cloudflare
   workflow unchanged behind a local language-aware entrypoint and verify its original hash.
 
+- Verify committed task deliveries against the reviewed tree by replaying
+  dependency-compatible squash orders in a temporary Git repository.
 - Block delivery on missing, failed or blocked delivery checks, with explicit per-check
   user waivers and a separate acceptance stage. Bind review replies to the exact patch
   digest and select a general reviewer plus only relevant specialists.

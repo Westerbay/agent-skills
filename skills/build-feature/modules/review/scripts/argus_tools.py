@@ -2,6 +2,7 @@
 """Local deterministic Argus preparation, aggregation and anchor classification. No posting."""
 import argparse
 import ast
+from functools import partial
 import fnmatch
 import hashlib
 import json
@@ -21,8 +22,8 @@ IGNORE = ['*.lock', 'bun.lock', 'pnpm-lock.yaml', 'package-lock.json', 'yarn.loc
 IGNORE_DIRS = {'paraglide', 'generated', 'dist', '.turbo', 'node_modules'}
 
 
-def git(repo, *args):
-    result = subprocess.run(['git', '-C', str(repo), '-c', 'core.quotepath=true', *args], capture_output=True)
+def git(repo, *args, env=None):
+    result = subprocess.run(['git', '-C', str(repo), '-c', 'core.quotepath=true', *args], capture_output=True, env=env)
     if result.returncode:
         raise ValueError(result.stderr.decode('utf-8', errors='replace').strip())
     return result.stdout.decode('utf-8', errors='surrogateescape')
@@ -89,6 +90,17 @@ def validate_manifest(manifest):
         raise ValueError('Manifest patchDigest must be the SHA-256 of the saved patch bytes')
 
 
+def review_diff(run, diff_args):
+    names = run('diff', '--no-renames', '--no-ext-diff', '--no-textconv', '--name-only', '-z', *diff_args)
+    files = list(filter(None, names.split('\0')))
+    kept = [name for name in files if not ignored(name)]
+    patch = ''
+    if kept:
+        patch = run('diff', '--no-renames', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/',
+                    *diff_args, '--', *[f':(literal){name}' for name in kept])
+    return files, kept, patch
+
+
 def prepare(repo, base, branch, staged, full, out, reviewers=None):
     selected = select_reviewers(reviewers, full)
     repo = Path(git(repo, 'rev-parse', '--show-toplevel').strip())
@@ -99,11 +111,7 @@ def prepare(repo, base, branch, staged, full, out, reviewers=None):
     if not staged and not base_sha:
         raise ValueError('Pass --base explicitly for branch review')
     diff_args = ['--cached'] if staged else [f'{base_sha}...{head}']
-    files = list(filter(None, git(repo, 'diff', '--name-only', '-z', *diff_args).split('\0')))
-    kept = [name for name in files if not ignored(name)]
-    patch = ''
-    if kept:
-        patch = git(repo, 'diff', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', *diff_args, '--', *[f':(literal){name}' for name in kept])
+    files, kept, patch = review_diff(partial(git, repo), diff_args)
     tree_files = list(filter(None, git(repo, 'ls-files', '-z').split('\0'))) if staged else list(filter(None, git(repo, 'ls-tree', '-r', '--name-only', '-z', head).split('\0')))
     packages = [name for name in tree_files if PurePosixPath(name).name == 'package.json' and not set(PurePosixPath(name).parts) & IGNORE_DIRS]
     libs = {}
@@ -138,8 +146,8 @@ def prepare(repo, base, branch, staged, full, out, reviewers=None):
     out.mkdir(parents=True, exist_ok=False)
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     (out / 'diff.patch').write_text(patch, encoding='utf-8', errors='surrogateescape', newline='')
-    (out / 'name-status.txt').write_text(git(repo, 'diff', '--name-status', *diff_args), encoding='utf-8')
-    (out / 'numstat.txt').write_text(git(repo, 'diff', '--numstat', *diff_args), encoding='utf-8')
+    (out / 'name-status.txt').write_text(git(repo, 'diff', '--no-renames', '--name-status', *diff_args), encoding='utf-8')
+    (out / 'numstat.txt').write_text(git(repo, 'diff', '--no-renames', '--numstat', *diff_args), encoding='utf-8')
     return {'manifest': str((out / 'manifest.json').resolve()), 'patch': str((out / 'diff.patch').resolve()), 'files': len(kept), 'excluded': manifest['excluded']}
 
 
@@ -257,6 +265,12 @@ def main():
     selection.add_argument('--full', action='store_true', help='Explicitly select general and every specialist')
     selection.add_argument('--reviewers', help='Comma-separated selection: general (required), architecture, web, security')
     prep.add_argument('--out', required=True, type=Path)
+    delivery = sub.add_parser('verify-delivery', help='Replay pinned task branches against a committed review')
+    delivery.add_argument('--repo', required=True, type=Path)
+    delivery.add_argument('--manifest', required=True, type=Path, help='Cumulative branch review manifest')
+    delivery.add_argument('--prd', required=True, type=Path, help='Approved implementation PRD')
+    delivery.add_argument('--branches', required=True, type=Path, help='CODE task IDs mapped to base, head, headSha')
+    delivery.add_argument('--max-merges', type=int, default=512, help='Fail closed above this simulation budget')
     agg = sub.add_parser('aggregate')
     agg.add_argument('--manifest', required=True, type=Path)
     agg.add_argument('--replies', required=True, type=Path, help='Directory with <section>.json files')
@@ -271,6 +285,12 @@ def main():
     if args.command == 'prepare':
         reviewers = [name.strip() for name in args.reviewers.split(',')] if args.reviewers is not None else None
         print(json.dumps(prepare(args.repo, args.base, args.branch, args.staged, args.full, args.out, reviewers)))
+        return
+    if args.command == 'verify-delivery':
+        from delivery import unique_keys, verify_delivery
+        manifest = json.loads(args.manifest.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)
+        validate_manifest(manifest)
+        print(json.dumps(verify_delivery(args, manifest, git, review_diff)))
         return
     manifest = json.loads(args.manifest.read_text(encoding='utf-8'))
     validate_manifest(manifest)

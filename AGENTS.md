@@ -137,6 +137,9 @@ data protection, or quality expectations. Follow the host agent's instruction hi
 - For security, auth, permissions, payments, data, and migrations, run broader relevant
   checks and report residual risk explicitly.
 - Inspect the final diff or resulting state after automated changes.
+- When delivering several task branches, verify their declared bases and compare
+  the combined result with the reviewed change. Use `build-feature`'s bundled
+  delivery verifier for supported committed stacks. Report unverified orders.
 - Do not claim completion unless the requested behavior exists and validation was
   attempted, or the exact blocker and remaining risk are reported.
 - Lead with the outcome. Mention changed files or external state, validation commands and

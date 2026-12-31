@@ -35,6 +35,9 @@ The default is `general`. Add, for example, `--reviewers general,architecture` o
 `--reviewers general,web,security` for the selected concerns. `--full` explicitly selects
 all four reviewers and cannot be combined with `--reviewers`; it is not the normal path.
 `--staged` reviews staged changes. No command stages, commits or publishes source.
+Review preparation records moves as a deletion and an addition so an excluded
+destination cannot conceal a source deletion. Prepare a fresh snapshot if an older
+review combined those changes into a rename.
 Inspect preparation errors and excluded generated/lock/snapshot material separately when
 it affects contracts, migrations, dependencies or security.
 
