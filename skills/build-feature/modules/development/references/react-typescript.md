@@ -2,36 +2,39 @@
 
 ## Feature boundaries
 
-Choose a proportionate structure. This example is for a paginated list that owns
-queries, navigation, columns and multiple display states:
+For a searchable users table with an edit action, organize the feature by the
+responsibilities it needs.
 
 ```text
 features/users/
-  users.config.ts
-  hooks/
-    use-users.ts                 Query and cache parameters
-    use-users-table.ts           Navigation, retry and table model
-  components/
-    users-table.tsx              Section composition
-    users-table.columns.ts       Column definitions and cell callbacks
-    users-table-content.tsx      Table and empty-state rendering
-    users-table-pagination.tsx   Buttons and page announcement
-    users-table-feedback.tsx     Loading and error feedback
+  users-table.container.tsx       Connect routing and behavior to view props
+  users-table.view.tsx            Render table states and compose controls
+  components/users-search.tsx     Search field and events
+  components/users-pagination.tsx Buttons and page announcement
+  hooks/use-users-table.ts        Search, navigation, edit state and retry
+  queries/list-users.ts           Read requests, keys and cache options
+  mutations/update-user.ts        Write request and cache invalidation
+  schemas/edit-user.ts            Validate form input
+  lib/users-pagination.ts         Pure calculations for page availability
 ```
 
-These names illustrate responsibilities; do not copy this structure for a simple
-static list. Extract a generic mechanism only when reuse offers a concrete benefit
-and fits the project's modules.
+For example, the hook uses the query result and pagination function to prepare
+`canGoNext` and `onNextPage`. The view passes them to the pagination control.
+The control can render with props alone, without a router, API client or cache.
+Keep props with the component and extract types only where consumers share a contract.
+Reuse existing route loaders, actions and schemas where they already own this work.
+Omit any role the feature does not need.
 
 ## Handlers before JSX
 
 ```tsx
-function Navigation({ pending, onNextPage }: NavigationProps) {
-  return <Button disabled={pending} onClick={onNextPage}>Next</Button>
+function UsersPagination({ canGoNext, onNextPage, nextLabel }: UsersPaginationProps) {
+  return <Button type="button" disabled={!canGoNext} onClick={onNextPage}>{nextLabel}</Button>
 }
 ```
 
-The hook or component that owns the state defines the named behavior:
+The hook that owns navigation accounts for pending requests in `canGoNext`
+and supplies the named handler as `onNextPage`.
 
 ```tsx
 async function handleNextPage() {

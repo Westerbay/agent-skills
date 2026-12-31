@@ -41,10 +41,13 @@ delegated reviewers.
 
 ## Review through actual change scenarios
 
-1. Map the affected path: entry point -> application operation -> domain policy ->
-   adapter or persistence -> result and downstream consumers. Identify each rule owner,
-   contract, state owner, and composition point. Inspect transitive consumers of changed
-   shared symbols, not only changed lines.
+1. Trace the entry point, use case, domain decisions, external calls and downstream
+   consumers. Identify who owns each rule, state and contract. Distinguish runtime
+   call order from import direction. In a layered backend, check that the use case
+   depends on the capability it needs, the adapter implements it and startup code
+   wires them together. Check whether you can test a domain refusal independently
+   of HTTP or persistence and verify its translation at the boundary. Inspect
+   transitive consumers of changed shared symbols.
 2. Choose one or two scenarios grounded in the request, supported variants, or recent
    local history: add a provider, introduce another rule, change representation, or
    support another delivery channel. Label a hypothetical scenario as a thought

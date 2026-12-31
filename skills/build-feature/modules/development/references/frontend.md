@@ -32,6 +32,18 @@ the relevant tool's documentation; these examples are decision guidance, not a w
 
 ## Component organization
 
+- Organize an interactive feature around its user action. Keep its presentation,
+  state, data access, validation and pure transformations together under the feature
+  until multiple consumers justify sharing. Extract a shared component when consumers
+  share the interaction and its meaning. Similar markup can hide different rules.
+- Give a view typed props where supported. Render those values, compose components
+  and invoke supplied callbacks. Simple conditional rendering belongs here. Move
+  business decisions, network access and cache coordination out of the view even
+  if it is the only consumer.
+- In React, default to one component per `.tsx` file, including private components.
+  Respect explicit project conventions and framework entry points. Use a container
+  when the screen needs to connect data and behavior to a view. A basic button or
+  static list can stand alone. See the [feature example](react-typescript.md#feature-boundaries).
 - Prefer named handlers for non-trivial behavior and pass an existing callable directly
   rather than wrapping it. Short inline callbacks or adapters are fine when clearer.
   A function declared during render is not stable merely because it has a name; stabilize
@@ -39,32 +51,24 @@ the relevant tool's documentation; these examples are decision guidance, not a w
 - Name non-trivial prop calculations before JSX. Short inline objects, arrays or mapped
   content can remain inline when they are easy to read and do not break an existing
   identity-sensitive boundary. Extract substantial construction or multi-step logic.
-- Keep trivial one-line adapters in the component instead of building noisy hooks.
 - Follow the repository's form abstraction and validation path.
 - Give reused form defaults a clear owner. Keep defaults that depend on props, identity
   or request context in that scope; follow the form library's initialization/reset rules.
-- Keep views focused on composition. Move reusable behavior into the repository's
-  established feature, hook, or library location.
-- Extract a component for shared semantic interaction and presentation, a hook or
-  equivalent for shared stateful behavior, and a domain function for a shared pure rule.
-  Similar markup alone does not justify merging unrelated business policies. Keep a
-  feature-owned abstraction local until actual consumers justify wider ownership.
+- Put stateful behavior in a focused hook or equivalent when it coordinates
+  interactions. Put pure rules and transformations in feature-local functions
+  independent of the UI framework. Keep trivial event adapters next to the control.
 - Give coordinated state an explicit common owner; sharing a hook shares logic, not
   one state instance. Preserve controlled/uncontrolled contracts, instance isolation,
   identity, cancellation, and cleanup when extracting behavior.
 - Use named variants for one cohesive axis and composition for independent concerns.
   Avoid accumulating unrelated boolean props or building a generic schema interpreter
   to accommodate consumers with different responsibilities.
-- When no stronger local convention exists, keep one primary exported React component
-  per TSX file and extract independently reusable components.
 - Keep route files focused on the routing contract, page metadata, data loading, and
   page composition. Move substantial forms and feature views into named component files
   so they can be read and reused without importing a route module.
 - For forms coordinating validation, submission, errors, navigation or cache changes,
-  extract a feature hook when it concentrates a cohesive responsibility, improves reuse
-  or makes orchestration materially easier to follow. A readable local submit handler
-  does not need a hook solely because it performs several related steps. Keep short
-  field adapters local and follow the repository's form conventions.
+  use a feature hook, controller or framework action to own that workflow. A small
+  form can call its supplied submit handler directly.
 - Do not split code into hooks or components that merely forward arguments without
   concentrating useful behavior.
 

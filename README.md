@@ -15,10 +15,14 @@ Reusable workflows for software development, distributed as [Agent Skills](https
 | [solid-architecture-review](skills/solid-architecture-review/SKILL.md) | Review and refactor SOLID boundaries, dependency direction, extensibility and file organization. |
 | [web-review](skills/web-review/SKILL.md) | Review web changes for SEO, semantic HTML, accessibility and reusable components and behaviors. |
 
-`software-developer` applies readability, SOLID and module design, behavioral test value,
-and semantic web delivery while implementing each change. Its bundled references keep it
-usable without the review skills. The same development guidance ships inside `build-feature`;
-the standalone review skills remain available for deeper, focused reviews.
+`software-developer` organizes backend operations by business domain and frontend
+behavior by feature. Its [backend example](skills/software-developer/references/modular-design.md#backend-operations-by-domain)
+separates cancellation policy from HTTP and persistence. Its
+[React example](skills/software-developer/references/react-typescript.md#feature-boundaries)
+keeps eligibility, requests and cache decisions outside the view. Follow existing
+architecture and add only the boundaries the change needs. The same guidance ships
+inside `build-feature`. Standalone review skills can check the result independently.
+Try the [API and React exercises](tests/behavior/development/README.md) with a fresh agent.
 
 `build-feature` uses two approvals: scope (A), then one concise implementation plan (B)
 combining logic/UML, relevant reuse, acceptance and a task graph in one HTML. Independent

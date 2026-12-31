@@ -75,6 +75,9 @@ data protection, or quality expectations. Follow the host agent's instruction hi
   the portable `build-feature` pack is installed, read its bundled
   `modules/development/GUIDE.md` directly without starting the full feature lifecycle.
   Resolve this path relative to the discovered skill directory, not the project root.
+- Choose the owners of business rules, data access and rendering during development.
+  Apply the bundled guidance even for a single caller. Keep the change proportional
+  and check the resulting boundaries through their real consumers.
 - When using the portable pack, its PRD, review, reuse-scouting, testing, UI, and
   architecture guidance is bundled. Other skills may supplement it when available and
   relevant; do not assume they are installed or install them automatically.
@@ -144,5 +147,9 @@ data protection, or quality expectations. Follow the host agent's instruction hi
   development guidance consistent when changing a shared rule.
 - Validate changes with `node scripts/validate-skills.mjs`, the existing Node document
   tests, and the Python review-helper tests documented in README.md.
+- For changes to agent decisions, exercise a realistic request with a fresh agent
+  when authorized, then check the output against withheld criteria. See the
+  [development exercises](tests/behavior/development/README.md). Distinguish model
+  evaluations from deterministic tests and disclose any untested behavior.
 - Preserve published Git history. A commit convention does not authorize rewriting
   previous commits or force-pushing.
